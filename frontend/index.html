@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Travel Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo">✈ TripAI</div>
+      <h1>Plan Your Dream Trip<br><span>with Trip AI</span></h1>
+      <p>Flights, hotels, places & a full itinerary — generated in seconds</p>
+
+      <div class="search-box">
+        <div class="search-row">
+          <div class="input-wrap">
+            <label>Flying From</label>
+            <input type="text" id="origin" placeholder="e.g. Dubai" value="Dubai" />
+          </div>
+          <div class="input-wrap">
+            <label>Destination</label>
+            <input type="text" id="destination" placeholder="e.g. Paris, Tokyo, London" />
+          </div>
+          <div class="input-wrap">
+            <label>Budget</label>
+            <select id="budget">
+              <option value="budget">Budget</option>
+              <option value="mid" selected>Mid-range</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="input-wrap">
+            <label>Trip Length</label>
+            <select id="days">
+              <option value="3">3 Days</option>
+              <option value="5">5 Days</option>
+              <option value="7">7 Days</option>
+            </select>
+          </div>
+        </div>
+        <button id="planBtn" onclick="planTrip()">
+          <span id="btnText">Generate My Trip Plan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESULTS -->
+  <main id="results" style="display:none">
+    <div class="results-header">
+      <div class="dest-title" id="destTitle"></div>
+      <div class="summary-pills" id="summaryPills"></div>
+    </div>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('flights', this)">✈ Flights</button>
+        <button class="tab" onclick="switchTab('hotels', this)">🏨 Hotels</button>
+        <button class="tab" onclick="switchTab('places', this)">📍 Places</button>
+        <button class="tab" onclick="switchTab('cafes', this)">☕ Food & Cafes</button>
+        <button class="tab" onclick="switchTab('itinerary', this)">📅 Itinerary</button>
+        <button class="tab" onclick="switchTab('tips', this)">💡 Tips</button>
+      </div>
+      <div id="tabContent" class="tab-content"></div>
+    </div>
+  </main>
+
+  <!-- LOADING -->
+  <div id="loadingScreen" style="display:none" class="loading-screen">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Planning your trip...</p>
+    </div>
+  </div>
+
+  <!-- PAST SEARCHES -->
+  <section id="historySection" class="history-section" style="display:none">
+    <div class="container">
+      <h2>Recent Searches</h2>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>  TripAI &copy; 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
