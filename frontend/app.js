@@ -220,8 +220,11 @@ function renderHistory() {
   document.getElementById('historySection').style.display = 'block';
   document.getElementById('historyList').innerHTML = searchHistory.map(entry => {
     const [from, to] = entry.split(' → ');
-    return `<div class="history-chip" onclick="loadHistory('${from}','${to}')">${entry}</div>`;
+    return `<div class="history-chip" data-from="${from.replace(/"/g,'&quot;')}" data-to="${to.replace(/"/g,'&quot;')}">${entry}</div>`;
   }).join('');
+  document.querySelectorAll('.history-chip').forEach(chip => {
+    chip.addEventListener('click', () => loadHistory(chip.dataset.from, chip.dataset.to));
+  });
 }
 
 function loadHistory(origin, dest) {
